@@ -11,7 +11,7 @@ export function Login({ onLogin }: { onLogin: (u: User) => void }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError('')
     try { onLogin(await api.login(username.trim(), password)) }
-    catch { setError('Não foi possível entrar. Confira usuário e senha e tente de novo.') }
+    catch (err) { setError(err instanceof Error ? err.message : 'Não foi possível entrar. Confira usuário e senha e tente de novo.') }
     finally { setBusy(false) }
   }
   return (

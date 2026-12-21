@@ -7,7 +7,7 @@ export function Registry() {
   const [members, setMembers] = useState<Member[]>([])
   const [ministries, setMinistries] = useState<Ministry[]>([])
   const [memberName, setMemberName] = useState('')
-  const [memberEmail, setMemberEmail] = useState('')
+  const [memberPhone, setMemberPhone] = useState('')
   const [ministryName, setMinistryName] = useState('')
   const [ministryRoles, setMinistryRoles] = useState('')
   const [error, setError] = useState('')
@@ -25,9 +25,9 @@ export function Registry() {
       <ul className="plain">{members.map(m => (
         <li key={m.id} className="row"><span><Avatar name={m.name} /> {m.name}</span><span>{m.active ? 'Ativo' : 'Inativo'}</span></li>
       ))}</ul>
-      <form className="inline-form" onSubmit={async e => { e.preventDefault(); await api.createMember(memberName.trim(), memberEmail || undefined); setMemberName(''); setMemberEmail(''); load() }}>
+      <form className="inline-form" onSubmit={async e => { e.preventDefault(); await api.createMember(memberName.trim(), memberPhone || undefined); setMemberName(''); setMemberPhone(''); load() }}>
         <label>Nome do membro<input value={memberName} onChange={e => setMemberName(e.target.value)} required /></label>
-        <label>E-mail (opcional)<input type="email" value={memberEmail} onChange={e => setMemberEmail(e.target.value)} /></label>
+        <label>Telefone (opcional)<input type="tel" value={memberPhone} onChange={e => setMemberPhone(e.target.value)} /></label>
         <button className="primary">Cadastrar membro</button>
       </form>
       <h3>Ministérios</h3>
