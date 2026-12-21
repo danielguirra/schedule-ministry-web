@@ -4,3 +4,5 @@ dist
 .env.local
 .firebase
 *.tsbuildinfo
+.env.production.local
+.firebaserc
