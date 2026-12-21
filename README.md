@@ -1,0 +1,66 @@
+# schedule-ministry-web
+
+Painel web do **schedule-ministry**, sistema público e voluntário de escala de ministério, sem finalidade financeira. Consome a API do repositório [schedule-ministry](https://github.com/danielguirra/schedule-ministry) (.NET 10 + SQLite).
+
+Stack: **React + Vite + TypeScript**, hospedagem prevista no **Firebase Hosting**.
+
+## Telas (MVP)
+
+- **Login** — administrador e membro escalável.
+- **Minhas escalas** (voluntário, pensado para o celular) — agenda em lista, confirmar presença, recusar com motivo opcional e bloquear datas indisponíveis.
+- **Matriz de escalas** (admin) — datas nas colunas, funções nas linhas, por ministério.
+- **Cadastros** (admin) — membros escaláveis e ministérios com suas funções.
+
+Status sempre com **cor + ícone + texto** (confirmado, aguardando resposta, recusou, vaga aberta), textos em pt-BR, contraste AA, alvos de toque de pelo menos 44px e tudo operável sem arrastar e soltar.
+
+## Como rodar
+
+Pré-requisitos: Node.js 20+.
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Com `VITE_DEMO_MODE=true` (padrão do `.env.example`), o painel usa dados locais de demonstração e não chama a API: entre com o usuário `admin` para a visão do administrador ou qualquer outro usuário para a visão do voluntário.
+
+Para usar a API de verdade, ajuste no `.env`:
+
+```bash
+VITE_API_URL=http://localhost:5000
+VITE_DEMO_MODE=false
+```
+
+## Integração com a API
+
+A camada tipada fica em `src/api/client.ts`, com o contrato esperado documentado no topo do arquivo (login, membros, ministérios, escalas, confirmação e bloqueios). Enquanto a API fecha esse contrato, o modo demonstração (`src/api/demo.ts`) mantém as telas utilizáveis; ao integrar, o ajuste fica concentrado nesse arquivo.
+
+## Build e testes
+
+```bash
+npm run lint   # checagem de tipos
+npm test       # testes automatizados
+npm run build  # gera dist/
+```
+
+O CI (`.github/workflows/ci.yml`) roda lint, testes e build a cada push na `main` e em pull requests.
+
+## Deploy no Firebase Hosting (quando for hospedar)
+
+> Decisão atual: **ainda não hospedar**. O passo a passo abaixo deixa tudo pronto para quando for a hora.
+
+1. Criar um projeto no [console do Firebase](https://console.firebase.google.com/) (plano Spark/gratuito basta para este tamanho) e ativar o **Hosting**.
+2. Instalar a CLI: `npm install -g firebase-tools` e entrar com `firebase login`.
+3. Na raiz deste repositório, associar o projeto: `firebase use --add` (escolher o projeto criado). O `firebase.json` já está configurado com a pasta `dist` e o rewrite de SPA.
+4. Gerar o build apontando para a API publicada:
+   ```bash
+   VITE_API_URL=https://URL-DA-API VITE_DEMO_MODE=false npm run build
+   ```
+5. Publicar: `firebase deploy --only hosting`.
+
+Lembretes para a hora do deploy: a API precisa estar publicada em HTTPS e liberar o CORS para o domínio do Firebase Hosting; nenhuma senha ou chave deve ser versionada neste repositório.
+
+## Licença
+
+MIT — veja [LICENSE](LICENSE). Projeto voluntário; contribuições são bem-vindas.
