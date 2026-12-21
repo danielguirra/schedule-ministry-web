@@ -73,11 +73,11 @@ MIT — veja [LICENSE](LICENSE). Projeto voluntário; contribuições são bem-v
 
 ### Página estática pronta para o Hosting
 
-O build de produção gera só arquivos estáticos em `dist/` (`index.html` + assets com hash), sem servidor: é isso que o Firebase Hosting publica. O `firebase.json` já traz rewrite de SPA (todas as rotas caem no `index.html`), cache longo e imutável para `/assets/**` e `no-cache` para o `index.html`. O `.env.production` versionado desliga o modo demonstração em produção; a URL da API entra no build. Há ainda `.firebaserc.example` como modelo (copie para `.firebaserc` com o id do seu projeto, ou use `firebase use --add`, que cria esse arquivo).
+O build de produção gera só arquivos estáticos em `dist/` (`index.html` + assets com hash), sem servidor: é isso que o Firebase Hosting publica. O `firebase.json` já traz rewrite de SPA (todas as rotas caem no `index.html`), cache longo e imutável para `/assets/**` e `no-cache` para o `index.html`. O `.env.production` versionado desliga o modo demonstração em produção; a URL oficial da API (https://api-schedule-vera.vaulto.com.br) já está no .env.production. Há ainda `.firebaserc.example` como modelo (copie para `.firebaserc` com o id do seu projeto, ou use `firebase use --add`, que cria esse arquivo).
 
 Quando for subir, o passo exato é:
 
 ```bash
 npm install
-VITE_API_URL=https://URL-DA-API npm run deploy   # build estático + firebase deploy --only hosting
+npm run deploy   # usa a API oficial do .env.production   # build estático + firebase deploy --only hosting
 ```
