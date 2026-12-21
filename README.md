@@ -50,7 +50,7 @@ npm test       # testes automatizados
 npm run build  # gera dist/
 ```
 
-O CI (`.github/workflows/ci.yml`) roda lint, testes e build a cada push na `main` e em pull requests.
+O arquivo de CI (lint, testes e build a cada push na `main` e em pull requests) está preparado, mas ainda não entrou neste repositório por limitação de permissão de workflows da integração usada na publicação; até ele ser adicionado manualmente em `.github/workflows/ci.yml`, rode lint, testes e build localmente com os comandos acima.
 
 ## Deploy no Firebase Hosting (quando for hospedar)
 
@@ -70,3 +70,14 @@ Lembretes para a hora do deploy: a API precisa estar publicada em HTTPS e libera
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Projeto voluntário; contribuições são bem-vindas.
+
+### Página estática pronta para o Hosting
+
+O build de produção gera só arquivos estáticos em `dist/` (`index.html` + assets com hash), sem servidor: é isso que o Firebase Hosting publica. O `firebase.json` já traz rewrite de SPA (todas as rotas caem no `index.html`), cache longo e imutável para `/assets/**` e `no-cache` para o `index.html`. O `.env.production` versionado desliga o modo demonstração em produção; a URL da API entra no build. Há ainda `.firebaserc.example` como modelo (copie para `.firebaserc` com o id do seu projeto, ou use `firebase use --add`, que cria esse arquivo).
+
+Quando for subir, o passo exato é:
+
+```bash
+npm install
+VITE_API_URL=https://URL-DA-API npm run deploy   # build estático + firebase deploy --only hosting
+```
