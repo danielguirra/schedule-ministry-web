@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from '../api/client'
+import { api, demoMode } from '../api/client'
 import type { Blockout, Schedule } from '../api/types'
 import { StatusBadge, StatusLegend } from '../components/StatusBadge'
 import { formatDateTime } from '../format'
@@ -46,6 +46,8 @@ export function MyAgenda() {
           ))}
         </article>
       ))}
+      {!demoMode && <p className="hint">Bloqueio de datas ainda não existe na API; por enquanto, avise o líder ou recuse a escala.</p>}
+      {demoMode && <>
       <h2>Dias em que não posso servir</h2>
       <p>Bloqueie as datas indisponíveis para o líder não escalar você nesses dias.</p>
       <ul className="plain">
@@ -61,6 +63,7 @@ export function MyAgenda() {
         <label>Motivo (opcional)<input value={reason} onChange={e => setReason(e.target.value)} /></label>
         <button className="primary">Bloquear data</button>
       </form>
+      </>}
     </section>
   )
 }

@@ -28,13 +28,19 @@ Com `VITE_DEMO_MODE=true` (padrão do `.env.example`), o painel usa dados locais
 Para usar a API de verdade, ajuste no `.env`:
 
 ```bash
-VITE_API_URL=http://localhost:5000
+VITE_API_URL=http://localhost:5248
 VITE_DEMO_MODE=false
 ```
 
 ## Integração com a API
 
-A camada tipada fica em `src/api/client.ts`, com o contrato esperado documentado no topo do arquivo (login, membros, ministérios, escalas, confirmação e bloqueios). Enquanto a API fecha esse contrato, o modo demonstração (`src/api/demo.ts`) mantém as telas utilizáveis; ao integrar, o ajuste fica concentrado nesse arquivo.
+A camada tipada fica em `src/api/client.ts`, integrada ao contrato real da API (`POST /api/user/login`, `GET /api/user/me`, `/member`, `/ministry`, `/schedule`, `/schedule/mine`, `PUT /schedule/member/confirm`), documentado no topo do arquivo. O modo demonstração (`src/api/demo.ts`) continua disponível com `VITE_DEMO_MODE=true`. Bloqueio de datas ainda não existe na API, então essa seção só aparece no modo demonstração.
+
+A API só aceita chamadas do navegador vindas de origens liberadas no CORS. Ao subir a API local, libere a origem do painel, por exemplo:
+
+```bash
+Cors__Origins__0=http://localhost:5173 dotnet run
+```
 
 ## Build e testes
 
