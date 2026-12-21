@@ -44,7 +44,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       },
     })
   } catch {
-    throw new Error(`Sem conexão com a API em ${baseUrl || '(mesma origem)'}. Confira se ela está no ar e o CORS (Cors__Origins).`)
+    throw new Error('Sistema fora do ar no momento. Tente novamente em alguns minutos.')
   }
   if (!res.ok) {
     const detail = await res.text().catch(() => '')
