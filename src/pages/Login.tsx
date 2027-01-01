@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { api, demoMode } from '../api/client'
 import type { User } from '../api/types'
+import { churchLogo } from '../assets/churchLogo'
 
 export function Login({ onLogin }: { onLogin: (u: User) => void }) {
   const [username, setUsername] = useState('')
@@ -16,7 +17,9 @@ export function Login({ onLogin }: { onLogin: (u: User) => void }) {
   }
   return (
     <main className="login">
-      <h1>Escala de Ministério</h1>
+      <img className="login-logo" src={churchLogo} alt="Igreja Assembleia de Deus Jardim Vera Cruz" />
+      <h1>Escala AD Vera Cruz</h1>
+      <p className="subtitle">Igreja Assembleia de Deus Jardim Vera Cruz</p>
       <p>Entre para ver suas escalas e confirmar presença.</p>
       {demoMode && <p className="notice">Modo demonstração: use <strong>admin</strong> para a visão do administrador ou qualquer outro usuário para a visão do voluntário. A senha pode ser qualquer uma.</p>}
       <form onSubmit={submit}>

@@ -1,6 +1,6 @@
-# schedule-ministry-web
+# Escala AD Vera Cruz
 
-Painel web do **schedule-ministry**, sistema público e voluntário de escala de ministério, sem finalidade financeira. Consome a API do repositório [schedule-ministry](https://github.com/danielguirra/schedule-ministry) (.NET 10 + SQLite).
+Painel web **Escala AD Vera Cruz**, feito para a **Igreja Assembleia de Deus Jardim Vera Cruz** ([@veracruzfranca_](https://www.instagram.com/veracruzfranca_) no Instagram, de onde vêm nome e foto de perfil usados na interface). É o painel do **schedule-ministry**, sistema público e voluntário de escala de ministério, sem finalidade financeira. Consome a API do repositório [schedule-ministry](https://github.com/danielguirra/schedule-ministry) (.NET 10 + SQLite).
 
 Stack: **React + Vite + TypeScript**, hospedagem prevista no **Firebase Hosting**.
 
@@ -8,10 +8,13 @@ Stack: **React + Vite + TypeScript**, hospedagem prevista no **Firebase Hosting*
 
 - **Login** — administrador e membro escalável.
 - **Minhas escalas** (voluntário, pensado para o celular) — agenda em lista, confirmar presença, recusar com motivo opcional e bloquear datas indisponíveis.
-- **Matriz de escalas** (admin) — datas nas colunas, funções nas linhas, por ministério.
-- **Cadastros** (admin) — membros escaláveis e ministérios com suas funções.
+- **Matriz de escalas e montar escala** (admin) — datas nas colunas e funções nas linhas, por ministério; criar, editar e inativar escala; escalar pessoas, trocar função/observação/confirmação e remover pessoa da escala.
+- **Cadastros** (admin) — membros e ministérios com detalhe, edição, inativação, exclusão, busca e paginação; campos de função, função no ministério, telefone, nascimento e coordenadores do ministério.
+- **Usuários** (admin) — criar usuário de acesso vinculado a um membro, editar e inativar. A API ainda não expõe listagem de usuários, então a tela opera pelo identificador retornado na criação e declara essa limitação.
 
-Status sempre com **cor + ícone + texto** (confirmado, aguardando resposta, recusou, vaga aberta), textos em pt-BR, contraste AA, alvos de toque de pelo menos 44px e tudo operável sem arrastar e soltar.
+Status sempre com **cor + ícone + texto** (confirmado, aguardando resposta, recusou, vaga aberta), textos em pt-BR, alvos de toque de pelo menos 44px e tudo operável sem arrastar e soltar.
+
+A paleta segue a identidade da igreja: azul-marinho profundo da foto de perfil, dourado e laranja da chama da marca, sobre fundo marfim. Os pares texto/fundo foram calculados para WCAG 2.2 AA (texto comum acima de 4,5:1; foco e bordas acima de 3:1) e há teste automatizado travando esses mínimos.
 
 ## Como rodar
 
@@ -34,7 +37,7 @@ VITE_DEMO_MODE=false
 
 ## Integração com a API
 
-A camada tipada fica em `src/api/client.ts`, integrada ao contrato real da API (`POST /api/user/login`, `GET /api/user/me`, `/member`, `/ministry`, `/schedule`, `/schedule/mine`, `PUT /schedule/member/confirm`), documentado no topo do arquivo. O modo demonstração (`src/api/demo.ts`) continua disponível com `VITE_DEMO_MODE=true`. Bloqueio de datas ainda não existe na API, então essa seção só aparece no modo demonstração.
+A camada tipada fica em `src/api/client.ts`, integrada ao contrato real completo da API (usuários, membros, ministérios e escalas, incluindo edição, inativação e exclusão), documentado no topo do arquivo. Erros aparecem para a pessoa usuária em linguagem simples, sem detalhe técnico na tela. O modo demonstração (`src/api/demo.ts`) continua disponível com `VITE_DEMO_MODE=true`. Bloqueio de datas ainda não existe na API, então essa seção só aparece no modo demonstração.
 
 A API só aceita chamadas do navegador vindas de origens liberadas no CORS. Ao subir a API local, libere a origem do painel, por exemplo:
 
